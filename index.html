@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive World Map Guide</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9
+}
+
+header{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.map-section{
+    flex:2;
+    min-width:600px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.info-section{
+    flex:1;
+    min-width:300px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+svg{
+    width:100%;
+    height:auto;
+}
+
+.country{
+    fill:#60a5fa;
+    stroke:white;
+    stroke-width:2;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.country:hover{
+    fill:#2563eb;
+}
+
+.country.active{
+    fill:#ef4444;
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+.info-section p{
+    margin:10px 0;
+    line-height:1.6;
+}
+
+@media(max-width:900px){
+    .container{
+        flex-direction:column;
+    }
+
+    .map-section{
+        min-width:100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🌍 Interactive World Map Guide</h1>
+    <p>Click a country to view information</p>
+</header>
+
+<div class="container">
+
+    <div class="map-section">
+
+        <svg viewBox="0 0 900 500">
+
+            <!-- USA -->
+            <rect class="country" id="usa"
+                x="80" y="140" width="120" height="70"/>
+
+            <!-- Brazil -->
+            <rect class="country" id="brazil"
+                x="220" y="260" width="90" height="110"/>
+
+            <!-- UK -->
+            <rect class="country" id="uk"
+                x="410" y="120" width="40" height="50"/>
+
+            <!-- India -->
+            <rect class="country" id="india"
+                x="620" y="180" width="80" height="90"/>
+
+            <!-- Australia -->
+            <rect class="country" id="australia"
+                x="700" y="340" width="130" height="80"/>
+
+            <text x="110" y="180" fill="white">USA</text>
+            <text x="235" y="320" fill="white">Brazil</text>
+            <text x="418" y="150" fill="white">UK</text>
+            <text x="640" y="230" fill="white">India</text>
+            <text x="720" y="385" fill="white">Australia</text>
+
+        </svg>
+
+    </div>
+
+    <div class="info-section">
+
+        <h2 id="countryName">Select a Country</h2>
+
+        <p><strong>Capital:</strong> <span id="capital">-</span></p>
+
+        <p><strong>Population:</strong> <span id="population">-</span></p>
+
+        <p><strong>Currency:</strong> <span id="currency">-</span></p>
+
+        <p id="description">
+            Click any country on the map to view details.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+const countryData = {
+
+    usa:{
+        name:"United States",
+        capital:"Washington, D.C.",
+        population:"333 Million",
+        currency:"US Dollar (USD)",
+        description:"The United States is one of the world's largest economies and is known for innovation, technology, and cultural influence."
+    },
+
+    brazil:{
+        name:"Brazil",
+        capital:"Brasília",
+        population:"215 Million",
+        currency:"Brazilian Real (BRL)",
+        description:"Brazil is the largest country in South America and home to the Amazon Rainforest."
+    },
+
+    uk:{
+        name:"United Kingdom",
+        capital:"London",
+        population:"67 Million",
+        currency:"Pound Sterling (GBP)",
+        description:"The United Kingdom consists of England, Scotland, Wales, and Northern Ireland."
+    },
+
+    india:{
+        name:"India",
+        capital:"New Delhi",
+        population:"1.4+ Billion",
+        currency:"Indian Rupee (INR)",
+        description:"India is the world's most populous country and one of the fastest-growing major economies."
+    },
+
+    australia:{
+        name:"Australia",
+        capital:"Canberra",
+        population:"27 Million",
+        currency:"Australian Dollar (AUD)",
+        description:"Australia is famous for its unique wildlife, beaches, and vast outback regions."
+    }
+
+};
+
+const countries = document.querySelectorAll(".country");
+
+countries.forEach(country => {
+
+    country.addEventListener("click", function(){
+
+        countries.forEach(c =>
+            c.classList.remove("active")
+        );
+
+        this.classList.add("active");
+
+        const data = countryData[this.id];
+
+        document.getElementById("countryName").textContent =
+            data.name;
+
+        document.getElementById("capital").textContent =
+            data.capital;
+
+        document.getElementById("population").textContent =
+            data.population;
+
+        document.getElementById("currency").textContent =
+            data.currency;
+
+        document.getElementById("description").textContent =
+            data.description;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>India Tourist Map</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    text-align:center;
+    margin:20px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.map-box{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+}
+
+.info-box{
+    width:450px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+}
+
+svg{
+    background:#dceef8;
+    border-radius:10px;
+}
+
+.marker{
+    fill:red;
+    cursor:pointer;
+}
+
+.marker:hover{
+    fill:orange;
+}
+
+#placeImage{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<h1>🌍 India Tourist Map Guide with famous places</h1>
+
+<div class="container">
+
+<div class="map-box">
+
+<svg width="500" height="600">
+
+    <!-- India Shape -->
+    <path d="M220 80
+             L300 140
+             L340 250
+             L310 420
+             L250 520
+             L180 470
+             L150 330
+             L180 180 Z"
+          fill="#7ea6d8"
+          stroke="white"
+          stroke-width="2"/>
+
+    <!-- Delhi -->
+    <circle class="marker"
+            cx="240"
+            cy="150"
+            r="8"
+            onclick="showPlace('delhi')"/>
+
+    <!-- Agra -->
+    <circle class="marker"
+            cx="250"
+            cy="180"
+            r="8"
+            onclick="showPlace('agra')"/>
+
+    <!-- Jaipur -->
+    <circle class="marker"
+            cx="210"
+            cy="190"
+            r="8"
+            onclick="showPlace('jaipur')"/>
+
+    <!-- Mumbai -->
+    <circle class="marker"
+            cx="180"
+            cy="300"
+            r="8"
+            onclick="showPlace('mumbai')"/>
+
+    <!-- Goa -->
+    <circle class="marker"
+            cx="180"
+            cy="360"
+            r="8"
+            onclick="showPlace('goa')"/>
+
+    <!-- Kerala -->
+    <circle class="marker"
+            cx="220"
+            cy="470"
+            r="8"
+            onclick="showPlace('kerala')"/>
+
+</svg>
+
+</div>
+
+<div class="info-box">
+
+<h2 id="placeName">Select a Place</h2>
+
+<img id="placeImage"
+src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800"
+alt="Place">
+
+<p id="description">
+Click a red marker on the map.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const places = {
+
+delhi:{
+name:"Delhi",
+image:"https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800",
+description:"Visit India Gate, Red Fort and Qutub Minar."
+},
+
+agra:{
+name:"Agra - Taj Mahal",
+image:"https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800",
+description:"Home of the world-famous Taj Mahal."
+},
+
+jaipur:{
+name:"Jaipur",
+image:"https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800",
+description:"Known as the Pink City and famous for Amber Fort."
+},
+
+mumbai:{
+name:"Mumbai",
+image:"https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=800",
+description:"Gateway of India, Marine Drive and Bollywood."
+},
+
+goa:{
+name:"Goa",
+image:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800",
+description:"India's most popular beach destination."
+},
+
+kerala:{
+name:"Kerala",
+image:"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800",
+description:"Famous for backwaters, Munnar and houseboats."
+}
+
+};
+
+function showPlace(id){
+
+document.getElementById("placeName").innerHTML =
+places[id].name;
+
+document.getElementById("placeImage").src =
+places[id].image;
+
+document.getElementById("description").innerHTML =
+places[id].description;
+
+}
+</script>
+
+</body>
+</html>
+<body id="pageBody">
+</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brazil Tourist Guide Map</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+header{
+    background:#009c3b;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.map{
+    flex:2;
+    min-width:600px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+.info{
+    flex:1;
+    min-width:300px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+svg{
+    width:100%;
+    height:auto;
+}
+
+.brazil{
+    fill:#ffdf00;
+    stroke:#009c3b;
+    stroke-width:3;
+}
+
+.marker{
+    fill:red;
+    cursor:pointer;
+}
+
+.marker:hover{
+    fill:orange;
+}
+
+#placeImage{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇧🇷 Brazil Tourist Guide Map</h1>
+<p>Click a famous place</p>
+</header>
+
+<div class="container">
+
+<div class="map">
+
+<svg viewBox="0 0 600 700">
+
+<!-- Brazil Shape -->
+<path class="brazil"
+d="M200 80
+L350 120
+L450 250
+L430 420
+L350 600
+L200 650
+L100 500
+L80 300
+L140 150 Z"/>
+
+<!-- Rio de Janeiro -->
+<circle class="marker" cx="340" cy="500" r="10"
+onclick="showPlace('rio')" />
+<text x="355" y="505">Rio de Janeiro</text>
+
+<!-- São Paulo -->
+<circle class="marker" cx="300" cy="520" r="10"
+onclick="showPlace('saopaulo')" />
+<text x="315" y="525">São Paulo</text>
+
+<!-- Brasília -->
+<circle class="marker" cx="260" cy="350" r="10"
+onclick="showPlace('brasilia')" />
+<text x="275" y="355">Brasília</text>
+
+<!-- Salvador -->
+<circle class="marker" cx="380" cy="350" r="10"
+onclick="showPlace('salvador')" />
+<text x="395" y="355">Salvador</text>
+
+<!-- Amazon -->
+<circle class="marker" cx="180" cy="220" r="10"
+onclick="showPlace('amazon')" />
+<text x="195" y="225">Amazon</text>
+
+</svg>
+
+</div>
+
+<div class="info">
+
+<h2 id="placeName">Select a Place</h2>
+
+<img id="placeImage"
+src="https://picsum.photos/600/400"
+alt="Brazil">
+
+<p id="description">
+Click a location on the map.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const places = {
+
+rio:{
+name:"Rio de Janeiro",
+image:"https://picsum.photos/600/400?1",
+description:"Famous for Christ the Redeemer, Copacabana Beach and Sugarloaf Mountain."
+},
+
+saopaulo:{
+name:"São Paulo",
+image:"https://picsum.photos/600/400?2",
+description:"Brazil's largest city with museums, culture and nightlife."
+},
+
+brasilia:{
+name:"Brasília",
+image:"https://picsum.photos/600/400?3",
+description:"Capital city of Brazil known for modern architecture."
+},
+
+salvador:{
+name:"Salvador",
+image:"https://picsum.photos/600/400?4",
+description:"Historic city famous for colorful colonial buildings and beaches."
+},
+
+amazon:{
+name:"Amazon Rainforest",
+image:"https://picsum.photos/600/400?5",
+description:"The world's largest tropical rainforest with unique wildlife."
+}
+
+};
+
+function showPlace(id){
+
+document.getElementById("placeName").innerText =
+places[id].name;
+
+document.getElementById("placeImage").src =
+places[id].image;
+
+document.getElementById("description").innerText =
+places[id].description;
+
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Tourist Guide Map</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+header{
+    background:#012169;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.map-section{
+    flex:2;
+    min-width:600px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+.info-section{
+    flex:1;
+    min-width:300px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+svg{
+    width:100%;
+    height:auto;
+}
+
+.uk{
+    fill:#5DADE2;
+    stroke:white;
+    stroke-width:3;
+}
+
+.marker{
+    fill:red;
+    cursor:pointer;
+}
+
+.marker:hover{
+    fill:orange;
+}
+
+#placeImage{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇬🇧 UK Tourist Guide Map</h1>
+<p>Click a famous place</p>
+</header>
+
+<div class="container">
+
+<div class="map-section">
+
+<svg viewBox="0 0 500 700">
+
+<!-- Simplified UK Shape -->
+<path class="uk"
+d="M220 50
+L280 80
+L300 180
+L270 280
+L290 400
+L260 520
+L220 650
+L180 520
+L160 400
+L180 280
+L150 180
+L180 80 Z"/>
+
+<!-- London -->
+<circle class="marker" cx="240" cy="520" r="8"
+onclick="showPlace('london')"/>
+<text x="255" y="525">London</text>
+
+<!-- Edinburgh -->
+<circle class="marker" cx="230" cy="180" r="8"
+onclick="showPlace('edinburgh')"/>
+<text x="245" y="185">Edinburgh</text>
+
+<!-- Manchester -->
+<circle class="marker" cx="220" cy="350" r="8"
+onclick="showPlace('manchester')"/>
+<text x="235" y="355">Manchester</text>
+
+<!-- Liverpool -->
+<circle class="marker" cx="190" cy="360" r="8"
+onclick="showPlace('liverpool')"/>
+<text x="205" y="365">Liverpool</text>
+
+<!-- Bath -->
+<circle class="marker" cx="210" cy="470" r="8"
+onclick="showPlace('bath')"/>
+<text x="225" y="475">Bath</text>
+
+</svg>
+
+</div>
+
+<div class="info-section">
+
+<h2 id="placeName">Select a Place</h2>
+
+<img id="placeImage"
+src="https://picsum.photos/600/400"
+alt="Tourist Place">
+
+<p id="description">
+Click a marker on the map.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const places = {
+
+london:{
+name:"London",
+image:"https://picsum.photos/600/400?1",
+description:"Visit Big Ben, Buckingham Palace, Tower Bridge and the London Eye."
+},
+
+edinburgh:{
+name:"Edinburgh",
+image:"https://picsum.photos/600/400?2",
+description:"Explore Edinburgh Castle, Royal Mile and Arthur's Seat."
+},
+
+manchester:{
+name:"Manchester",
+image:"https://picsum.photos/600/400?3",
+description:"Known for football, music, museums and vibrant nightlife."
+},
+
+liverpool:{
+name:"Liverpool",
+image:"https://picsum.photos/600/400?4",
+description:"Home of The Beatles, Albert Dock and Liverpool Cathedral."
+},
+
+bath:{
+name:"Bath",
+image:"https://picsum.photos/600/400?5",
+description:"Famous for Roman Baths and beautiful Georgian architecture."
+}
+
+};
+
+function showPlace(id){
+
+document.getElementById("placeName").innerText =
+places[id].name;
+
+document.getElementById("placeImage").src =
+places[id].image;
+
+document.getElementById("description").innerText =
+places[id].description;
+
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USA Tourist Guide Map</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#0a3161;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.map{
+    flex:2;
+    min-width:600px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.info{
+    flex:1;
+    min-width:300px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+svg{
+    width:100%;
+    height:auto;
+}
+
+.usa{
+    fill:#87ceeb;
+    stroke:#0a3161;
+    stroke-width:3;
+}
+
+.marker{
+    fill:red;
+    cursor:pointer;
+}
+
+.marker:hover{
+    fill:orange;
+}
+
+#placeImage{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+h2{
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇺🇸 USA Tourist Guide Map</h1>
+<p>Click a famous destination</p>
+</header>
+
+<div class="container">
+
+<div class="map">
+
+<svg viewBox="0 0 900 500">
+
+<!-- Simplified USA -->
+<rect class="usa" x="80" y="120" width="700" height="250" rx="20"/>
+
+<!-- New York -->
+<circle class="marker" cx="700" cy="180" r="10"
+onclick="showPlace('newyork')"/>
+<text x="715" y="185">New York</text>
+
+<!-- Grand Canyon -->
+<circle class="marker" cx="280" cy="250" r="10"
+onclick="showPlace('grandcanyon')"/>
+<text x="295" y="255">Grand Canyon</text>
+
+<!-- Las Vegas -->
+<circle class="marker" cx="230" cy="220" r="10"
+onclick="showPlace('lasvegas')"/>
+<text x="245" y="225">Las Vegas</text>
+
+<!-- Los Angeles -->
+<circle class="marker" cx="170" cy="260" r="10"
+onclick="showPlace('losangeles')"/>
+<text x="185" y="265">Los Angeles</text>
+
+<!-- Miami -->
+<circle class="marker" cx="670" cy="330" r="10"
+onclick="showPlace('miami')"/>
+<text x="685" y="335">Miami</text>
+
+<!-- Yellowstone -->
+<circle class="marker" cx="350" cy="150" r="10"
+onclick="showPlace('yellowstone')"/>
+<text x="365" y="155">Yellowstone</text>
+
+</svg>
+
+</div>
+
+<div class="info">
+
+<h2 id="placeName">Select a Place</h2>
+
+<img id="placeImage"
+src="https://picsum.photos/800/500"
+alt="USA Tourist Place">
+
+<p id="description">
+Click a marker on the map to view information.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const places = {
+
+newyork:{
+name:"New York City",
+image:"https://images.unsplash.com/photo-1499092346589-b9b6be3e94b2?w=1200",
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Australia Tourist Guide Map</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#0066cc;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.map-section{
+    flex:2;
+    min-width:600px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.info-section{
+    flex:1;
+    min-width:300px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+svg{
+    width:100%;
+    height:auto;
+}
+
+.australia{
+    fill:#4CAF50;
+    stroke:white;
+    stroke-width:3;
+}
+
+.marker{
+    fill:red;
+    cursor:pointer;
+}
+
+.marker:hover{
+    fill:orange;
+}
+
+#placeImage{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+h2{
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇦🇺 Australia Tourist Guide Map</h1>
+<p>Click a destination marker</p>
+</header>
+
+<div class="container">
+
+<div class="map-section">
+
+<svg viewBox="0 0 700 500">
+
+<!-- Australia Shape -->
+<path class="australia"
+d="M120 180
+L240 120
+L430 120
+L560 180
+L600 300
+L520 380
+L300 420
+L150 360
+L100 260 Z"/>
+
+<!-- Sydney -->
+<circle class="marker" cx="520" cy="290" r="10"
+onclick="showPlace('sydney')" />
+<text x="535" y="295">Sydney</text>
+
+<!-- Melbourne -->
+<circle class="marker" cx="470" cy="340" r="10"
+onclick="showPlace('melbourne')" />
+<text x="485" y="345">Melbourne</text>
+
+<!-- Brisbane -->
+<circle class="marker" cx="500" cy="220" r="10"
+onclick="showPlace('brisbane')" />
+<text x="515" y="225">Brisbane</text>
+
+<!-- Perth -->
+<circle class="marker" cx="180" cy="260" r="10"
+onclick="showPlace('perth')" />
+<text x="195" y="265">Perth</text>
+
+<!-- Great Barrier Reef -->
+<circle class="marker" cx="540" cy="180" r="10"
+onclick="showPlace('reef')" />
+<text x="555" y="185">Reef</text>
+
+<!-- Uluru -->
+<circle class="marker" cx="340" cy="260" r="10"
+onclick="showPlace('uluru')" />
+<text x="355" y="265">Uluru</text>
+
+</svg>
+
+</div>
+
+<div class="info-section">
+
+<h2 id="placeName">Select a Place</h2>
+
+<img id="placeImage"
+src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Sydney_Opera_House_Sails.jpg"
+alt="Australia">
+
+<p id="description">
+Click a marker on the map to view details.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const places = {
+
+sydney:{
+name:"Sydney Opera House",
+image:"https://upload.wikimedia.org/wikipedia/commons/b/b9/Sydney_Opera_House_Sails.jpg",
+description:"Australia's most famous landmark located in Sydney Harbour."
+},
+
+melbourne:{
+name:"Melbourne",
+image:"https://upload.wikimedia.org/wikipedia/commons/0/08/Melbourne_Skyline.jpg",
+description:"Known for art, coffee culture, sports and modern architecture."
+},
+
+brisbane:{
+name:"Brisbane",
+image:"https://upload.wikimedia.org/wikipedia/commons/4/49/Brisbane_CBD.jpg",
+description:"A beautiful riverside city in Queensland."
+},
+
+perth:{
+name:"Perth",
+image:"https://upload.wikimedia.org/wikipedia/commons/8/80/Perth_CBD.jpg",
+description:"Famous for beaches, sunshine and Kings Park."
+},
+
+reef:{
+name:"Great Barrier Reef",
+image:"https://upload.wikimedia.org/wikipedia/commons/5/5e/GreatBarrierReef-EO.JPG",
+description:"The world's largest coral reef system and a UNESCO World Heritage Site."
+},
+
+uluru:{
+name:"Uluru",
+image:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Uluru_%28Helicopter_View%29-crop.jpg",
+description:"Australia's iconic sandstone monolith in the Northern Territory."
+}
+
+};
+
+function showPlace(id){
+
+document.getElementById("placeName").innerHTML =
+places[id].name;
+
+document.getElementById("placeImage").src =
+places[id].image;
+
+document.getElementById("description").innerHTML =
+places[id].description;
+
+}
+</script>
+
+</body>
+</html>
+<
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Australia Tourist Guide</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+header{
+    background:#0066cc;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.map{
+    flex:2;
+    min-width:600px;
+    background:white;
+    border-radius:10px;
+    padding:20px;
+}
+
+.info{
+    flex:1;
+    min-width:300px;
+    background:white;
+    border-radius:10px;
+    padding:20px;
+}
+
+svg{
+    width:100%;
+}
+
+.country{
+    fill:#4CAF50;
+    stroke:white;
+    stroke-width:3;
+}
+
+.marker{
+    fill:red;
+    cursor:pointer;
+}
+
+.marker:hover{
+    fill:orange;
+}
+
+#placeImage{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+h2{
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇦🇺 Australia Interactive Tourist Guide</h1>
+<p>Click a famous destination on the map</p>
+</header>
+
+<div class="container">
+
+<div class="map">
+
+<svg viewBox="0 0 700 500">
+
+<!-- Australia Shape -->
+<path class="country"
+d="M120 180
+L240 120
+L430 120
+L560 180
+L600 300
+L520 380
+L300 420
+L150 360
+L100 260 Z"/>
+
+<!-- Sydney -->
+<circle class="marker" cx="520" cy="290" r="10"
+onclick="showPlace('sydney')" />
+<text x="535" y="295">Sydney</text>
+
+<!-- Melbourne -->
+<circle class="marker" cx="470" cy="340" r="10"
+onclick="showPlace('melbourne')" />
+<text x="485" y="345">Melbourne</text>
+
+<!-- Brisbane -->
+<circle class="marker" cx="500" cy="220" r="10"
+onclick="showPlace('brisbane')" />
+<text x="515" y="225">Brisbane</text>
+
+<!-- Perth -->
+<circle class="marker" cx="180" cy="260" r="10"
+onclick="showPlace('perth')" />
+<text x="195" y="265">Perth</text>
+
+<!-- Great Barrier Reef -->
+<circle class="marker" cx="540" cy="180" r="10"
+onclick="showPlace('reef')" />
+<text x="555" y="185">Reef</text>
+
+<!-- Uluru -->
+<circle class="marker" cx="340" cy="260" r="10"
+onclick="showPlace('uluru')" />
+<text x="355" y="265">Uluru</text>
+
+</svg>
+
+</div>
+
+<div class="info">
+
+<h2 id="placeName">Sydney Opera House</h2>
+
+<img id="placeImage"
+src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Sydney_Opera_House_Sails.jpg"
+alt="Australia Tourist Place">
+
+<p id="description">
+Australia's most famous landmark located in Sydney Harbour.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const places = {
+
+sydney:{
+name:"Sydney Opera House",
+image:"https://upload.wikimedia.org/wikipedia/commons/b/b9/Sydney_Opera_House_Sails.jpg",
+description:"Visit the Sydney Opera House, Harbour Bridge and Bondi Beach."
+},
+
+melbourne:{
+name:"Melbourne",
+image:"https://upload.wikimedia.org/wikipedia/commons/0/08/Melbourne_Skyline.jpg",
+description:"Known for art, coffee culture, sports and modern architecture."
+},
+
+brisbane:{
+name:"Brisbane",
+image:"https://upload.wikimedia.org/wikipedia/commons/4/49/Brisbane_CBD.jpg",
+description:"Beautiful riverside city in Queensland."
+},
+
+perth:{
+name:"Perth",
+image:"https://upload.wikimedia.org/wikipedia/commons/8/80/Perth_CBD.jpg",
+description:"Famous for beaches, sunshine and Kings Park."
+},
+
+reef:{
+name:"Great Barrier Reef",
+image:"https://upload.wikimedia.org/wikipedia/commons/5/5e/GreatBarrierReef-EO.JPG",
+description:"The world's largest coral reef system."
+},
+
+uluru:{
+name:"Uluru",
+image:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Uluru_%28Helicopter_View%29-crop.jpg",
+description:"Australia's iconic sandstone monolith."
+}
+
+};
+
+function showPlace(id){
+
+document.getElementById("placeName").innerHTML =
+places[id].name;
+
+document.getElementById("placeImage").src =
+places[id].image;
+
+document.getElementById("description").innerHTML =
+places[id].description;
+
+}
+
+</script>
+
+</body>
+</html>
+<body id="pageBody">
+
+<h1>🌍 Interactive World Map Guide</h1>
+
+<button onclick="changeCountry('usa')">USA</button>
+<button onclick="changeCountry('india')">India</button>
+<button onclick="changeCountry('australia')">Australia</button>
+
+<script>
+function changeCountry(country){
+
+    if(country === "usa"){
+        document.getElementById("pageBody").style.backgroundImage =
+        "url('https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=1600')";
+    }
+
+    if(country === "india"){
+        document.getElementById("pageBody").style.backgroundImage =
+        "url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600')";
+    }
+
+    if(country === "australia"){
+        document.getElementById("pageBody").style.backgroundImage =
+        "url('https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=1600')";
+    }
+
+    document.getElementById("pageBody").style.backgroundSize = "cover";
+    document.getElementById("pageBody").style.backgroundPosition = "&right";
+
+}
+</script>
+
+</body>
+    
